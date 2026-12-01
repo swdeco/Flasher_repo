@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "boot": {
     "esp32-dio-40m": {
       "file": "boot/esp32-bootloader-dio-40m-8MB.bin",
@@ -174,11 +174,11 @@
         }
       ],
       "display": {
-        "version": "4.1.2",
-        "file": "models/denver-f2/display/denver-f2-display-4.1.2.bin",
-        "size": 2414048,
-        "crc32": "4bce2e07",
-        "md5": "855fe9ac674233a0f0a4a9331541cb01"
+        "version": "4.1.5",
+        "file": "models/denver-f2/display/denver-f2-display-4.1.5.bin",
+        "size": 2415024,
+        "crc32": "08cccbc1",
+        "md5": "a021a5b4d90e6bc5b46130aad53409b9"
       },
       "mainboard": {
         "version": "0.4.4",
