@@ -86,11 +86,11 @@
         }
       ],
       "display": {
-        "version": "4.3.3",
-        "file": "models/logicwood/display/logicwood-display-4.3.3.bin",
-        "size": 2627984,
-        "crc32": "4242439d",
-        "md5": "850244a851b260eff114d0205d42deef"
+        "version": "4.3.5",
+        "file": "models/logicwood/display/logicwood-display-4.3.5.bin",
+        "size": 2628592,
+        "crc32": "81d44e8c",
+        "md5": "df7174b3e51f6be85e40bc2e3dab8dd9"
       },
       "mainboard": {
         "version": "0.6.5",
@@ -213,11 +213,11 @@
         }
       ],
       "display": {
-        "version": "4.1.13",
-        "file": "models/rais-visio/display/rais-visio-display-4.1.13.bin",
-        "size": 2307424,
-        "crc32": "abdfb463",
-        "md5": "f1547d3cc3880a335b39fd86b541542c"
+        "version": "4.1.14",
+        "file": "models/rais-visio/display/rais-visio-display-4.1.14.bin",
+        "size": 2307632,
+        "crc32": "e51504ee",
+        "md5": "24535cffe8d67923dae121faea682a3b"
       },
       "mainboard": {
         "version": "0.4.26",
@@ -259,11 +259,11 @@
       ],
       "note": "From mainboard 0.4.10 the same firmware fits old and new units (heater relay on GPIO21 or GPIO19).",
       "display": {
-        "version": "4.1.8",
-        "file": "models/rais-cvnq/display/rais-cvnq-display-4.1.8.bin",
-        "size": 2288144,
-        "crc32": "060f861d",
-        "md5": "eb52a6da5a2162c4d0d1cca700ddd8af"
+        "version": "4.1.9",
+        "file": "models/rais-cvnq/display/rais-cvnq-display-4.1.9.bin",
+        "size": 2288368,
+        "crc32": "9235b396",
+        "md5": "23db989d06d00487a435daefe54c8dc6"
       },
       "mainboard": {
         "version": "0.4.12",
