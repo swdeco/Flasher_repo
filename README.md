@@ -6,7 +6,8 @@ Firmware, startup files and configs for the **Fireplace Flasher** USB tool
 The tool downloads `manifest.json` and the files it lists from this repo
 (`https://raw.githubusercontent.com/swdeco/Flasher_repo/main/`), so this repo must stay
 **public**. It contains only compiled `.bin` files and config templates - no source code,
-no MQTT/WiFi credentials.
+no MQTT/WiFi credentials - and, once a program build is published, the Flasher program
+itself (`tool/`, see "The program itself" below).
 
 The phone app's OTA updates use the separate `swdeco/firmwares` repo - nothing here affects it.
 
@@ -24,7 +25,7 @@ The phone app's OTA updates use the separate `swdeco/firmwares` repo - nothing h
 builds in (`DEFAULT_CONFIG_JSON`) - what a board falls back to if its config is lost. The
 display copy is used because the display holds the master config (with `fireplaceModel`)
 and pushes it to the mainboard on every save. When a repo's `data/config.json` changes,
-publish it as a NEW config name (published files never change), e.g. `Base 2026-11`.
+publish it again under the same name (golden rule 1: delete the old file first).
 
 **Logicwood per length** (the number = fireplace length in mm): built from the service team's
 files (updated 2026-11-03 from "de nye jason til alle pejse") with heating window 60-120 °C,
@@ -42,6 +43,21 @@ ECO, `levelConfiguration` `ECO` - also the 520, which was an F2 file; its intern
 serial `1234`, zeroed counters; keys missing from the files are filled from the Denver F2 base.
 1920 uses the landscape layout like the others. No `F1_T`..`F6_T` in the files, so the burner's
 built-in level targets (70/75/80/85/88 °C) apply.
+
+**Fuel sensor, Logicwood and Denver F2 (2026-12-03):** every config of these two models chooses
+the NEW fuel sensor: `"fuelSensorModel": "DF101"`, `lowerVoltage` 0.60, `higherVoltage` 3.85
+(before: old sensor, 0.40 / 4.9). The setting needs the firmware in this list on BOTH boards
+(Logicwood display 4.3.6 / mainboard 0.6.6, Denver F2 display 4.1.6 / mainboard 0.4.5, or newer);
+older firmware does not know it and would use the two voltages for the old sensor. A fireplace
+with the OLD fuel sensor that gets one of these configs shows a wrong fuel level, and "Fuel
+Sensor Fault" while the sensor signal is below 0.25 V or above 4.50 V. The Flasher (build
+2026-12-03 or newer) therefore has a **Fuel sensor** list for these two models: it writes no
+config before "New fuel sensor (DF101)" or "Old fuel sensor" is chosen, and for the old sensor
+it writes `"fuelSensorModel": "legacy"` with 0.40 / 4.9 V into the chosen config. With an older
+Flasher: choose "Old fuel sensor" on the settings page after flashing (it fills 0.4 / 4.9 V).
+The configs in this list stay on the new sensor. From Logicwood 4.3.8 / 0.6.8 and
+Denver F2 4.1.8 / 0.4.7 the firmware's built-in default chooses the new sensor too, so Denver
+F2's `Base (firmware default)` was replaced under the same name.
 
 **Rais Visio:** `Visio` = the service team's `Visio.json` (2026-10-22) with one change
 (2026-10-23): heater-2 / arm heating max `evapHeating2MaxTemp` 95 -> 110 °C, matching the arm's
@@ -72,6 +88,7 @@ boot/              shared startup files (same for every model)
 models/<slug>/display/<slug>-display-<version>.bin       display firmware (app image, 0x10000)
 models/<slug>/mainboard/<slug>-mainboard-<version>.bin   mainboard firmware
 models/<slug>/config/<slug>-config-<name>.json            config.json templates
+tool/FireplaceFlasher-<build>.exe                         the Flasher program itself (self-update)
 tools/release.py   adds files to manifest.json (with checks)
 .gitattributes     '* -text' - keeps every file byte-for-byte (see below)
 ```
@@ -115,6 +132,29 @@ version within about 5 minutes (GitHub's raw-file cache).
 - replacing an existing file with different content,
 - a config whose `fireplaceModel` differs from the model (unless `--force`),
 - unsafe slugs/versions, duplicate slugs, bootloader changes that would break published firmware.
+
+## The program itself (the Flasher updates itself)
+
+`manifest.json` can name a newer build of the Flasher program in a `tool` entry (build name,
+file, size, crc32, md5, sha256, optional note). Every Flasher from build 2026-12-03b on reads
+it at start and with **Check for updates** - from build 2026-12-03d on also by itself every
+6 hours while it is left open; when the build name is later than its own it asks
+*Update now?*, downloads `tool/FireplaceFlasher-<build>.exe`, checks it and puts it in the
+place of the running program. Older Flasher builds and the phone flasher app ignore the entry.
+
+Publish a new program build from the program's repo with `tools\publish_tool.bat` (it checks
+that the exe is built from the current source and then runs the command below), or by hand:
+
+```
+python tools/release.py tool 2026-12-10 C:\...\fireplace-flasher\release\FireplaceFlasher.exe --note "what is new"
+python tools/release.py check
+```
+
+Then commit + push. `release.py` refuses a file that is not a Windows program, a build name
+that is not a date with an optional letter (`2026-12-10`, `2026-12-10b` = the program's
+`APP_BUILD`), an OLDER build than the published one (a Flasher never goes back), and a
+different file under an already published name. `release.py remove-tool` takes the entry out
+again (no more update offers; the file stays).
 
 ## Other commands
 

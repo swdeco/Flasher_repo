@@ -15,10 +15,19 @@ Usage (run from the Flasher_repo folder):
   python tools/release.py remove-config "<Model>" "<config name>"   take a config out of the list
   python tools/release.py remove-model  "<Model>"                   take a model out of the tool's list
   python tools/release.py order  "<Model>" "<Model>" ...            order of the models in the tool
+  python tools/release.py tool   <build> <FireplaceFlasher.exe> [--note "..."]
+                                 a new build of the Flasher program itself: every Flasher (build
+                                 2026-12-03b or newer) offers to update itself to it
+  python tools/release.py remove-tool                               the program is no longer offered
   python tools/release.py check                                   verify every entry against the files
 
 remove-* only take entries out of manifest.json; the files stay (once pushed,
 published files must never change or disappear - field PCs may have them cached).
+
+The program ("tool"): <build> is its APP_BUILD, a date with an optional letter (2026-12-10,
+2026-12-10b). A Flasher only updates itself to a build that sorts AFTER its own, so an older
+build is refused here. Normally run through tools\\publish_tool.py in the program's repo, which
+first checks that the exe is built from the current source.
 
 Boot keys: "partitions", "boot_app0", and bootloaders (any other key) such as
 "esp32-dio-40m", "esp32-dio-80m", "esp32s3-dio-80m".
@@ -47,6 +56,9 @@ APP_PARTITION_SIZE = 0x330000                         # app0 in Arduino default_
 BLE_SNAPSHOT_LIMIT = 4096                             # display BLE config snapshot buffer
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VERSION_RE = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._-]*$")
+TOOL_BUILD_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})([a-z]?)$")      # the program's APP_BUILD
+TOOL_MAX_SIZE = 100 * 1024 * 1024                     # the flasher refuses a bigger program (so does GitHub)
+TOOL_NOTE_MAX = 300                                   # the flasher shows no more of the note
 
 
 class CheckError(Exception):
@@ -167,6 +179,23 @@ def boot_data(m, key):
     if key not in m["boot"]:
         raise CheckError(f"boot key {key!r} not in manifest")
     return read_rel(m["boot"][key]["file"])
+
+
+def check_tool_exe(data):
+    """The Flasher program: a Windows exe ('MZ' header that points at a 'PE' signature), not too big."""
+    if len(data) < 0x40 or data[:2] != b"MZ":
+        raise CheckError("not a Windows program (no MZ header)")
+    pe = struct.unpack_from("<I", data, 0x3C)[0]
+    if data[pe:pe + 4] != b"PE\0\0":
+        raise CheckError("not a Windows program (no PE signature)")
+    if len(data) > TOOL_MAX_SIZE:
+        raise CheckError(f"program is {len(data)} bytes, more than the flasher accepts ({TOOL_MAX_SIZE})")
+
+
+def tool_build_key(build):
+    """Sort key of a build name, the same order the flasher uses; None when it is not a build name."""
+    m = TOOL_BUILD_RE.match(build) if isinstance(build, str) else None
+    return (m.group(1), m.group(2)) if m else None
 
 
 def verify_published(m, only_model=None):
@@ -328,6 +357,42 @@ def cmd_order(m, a):
     save(m)
 
 
+def cmd_tool(m, a):
+    key = tool_build_key(a.build)
+    if key is None:
+        die("build must be the program's APP_BUILD: a date with an optional letter, e.g. 2026-12-10 or 2026-12-10b")
+    data = read_input(a.file)
+    try:
+        check_tool_exe(data)
+    except CheckError as ex:
+        die(str(ex))
+    note = " ".join((a.note or "").split())
+    if len(note) > TOOL_NOTE_MAX:
+        die(f"the note is {len(note)} characters, the flasher shows {TOOL_NOTE_MAX} at most")
+    old = m.get("tool") if isinstance(m.get("tool"), dict) else {}
+    old_key = tool_build_key(old.get("build"))
+    if old_key is not None and key < old_key:
+        die(f"build {a.build} is OLDER than the published build {old['build']} - a Flasher only updates itself to "
+            f"a newer build. To go back to old code: build it again under a new build name.")
+    rel = f"tool/FireplaceFlasher-{a.build}.exe"
+    place(data, rel)
+    entry = {"build": a.build, "file": rel, **hashes(data), "sha256": hashlib.sha256(data).hexdigest()}
+    if note:
+        entry["note"] = note
+    m["tool"] = entry
+    save(m)
+    print(f"Program build {a.build} is in the list ({len(data)} bytes). After commit + push every Fireplace Flasher "
+          f"from build 2026-12-03b on offers the update at its next start or with 'Check for updates'; one that is "
+          f"left open (build 2026-12-03d on) by itself within 6 hours.")
+
+
+def cmd_remove_tool(m, a):
+    if "tool" not in m:
+        die("the list has no program entry")
+    del m["tool"]
+    save(m)
+
+
 def cmd_check(m, a):
     problems = 0
 
@@ -401,6 +466,21 @@ def cmd_check(m, a):
                     bad(f"BAD      {name} config {c.get('name')!r}: {ex}")
         if e.get("configs") and defaults != 1:
             print(f"note     {name}: {defaults} default configs (expected 1)")
+    if "tool" in m:                                    # the Flasher program itself (the flasher ignores a bad entry)
+        t = m["tool"] if isinstance(m["tool"], dict) else {}
+        if tool_build_key(t.get("build")) is None:
+            bad("BAD      program: no build name like 2026-12-10 / 2026-12-10b")
+        elif t.get("file") != f"tool/FireplaceFlasher-{t['build']}.exe":
+            bad(f"BAD      program: file must be tool/FireplaceFlasher-{t['build']}.exe")
+        else:
+            data = verify(t["file"], t, f"program build {t['build']}")
+            if data is not None:
+                if t.get("sha256") != hashlib.sha256(data).hexdigest():
+                    bad(f"MISMATCH program build {t['build']}: {t['file']} (sha256)")
+                try:
+                    check_tool_exe(data)
+                except CheckError as ex:
+                    bad(f"BAD      program build {t['build']}: {ex}")
     print("OK - all entries verified" if not problems else f"{problems} problem(s)")
     sys.exit(1 if problems else 0)
 
@@ -420,12 +500,14 @@ def main():
     s = sub.add_parser("remove-config"); s.add_argument("model"); s.add_argument("name")
     s = sub.add_parser("remove-model"); s.add_argument("model")
     s = sub.add_parser("order"); s.add_argument("models", nargs="+")
+    s = sub.add_parser("tool"); s.add_argument("build"); s.add_argument("file"); s.add_argument("--note")
+    sub.add_parser("remove-tool")
     sub.add_parser("check")
     a = p.parse_args()
     m = load()
     {"boot": cmd_boot, "model": cmd_model, "firmware": cmd_firmware, "config": cmd_config,
      "note": cmd_note, "remove-config": cmd_remove_config, "remove-model": cmd_remove_model,
-     "order": cmd_order, "check": cmd_check}[a.cmd](m, a)
+     "order": cmd_order, "tool": cmd_tool, "remove-tool": cmd_remove_tool, "check": cmd_check}[a.cmd](m, a)
 
 
 if __name__ == "__main__":

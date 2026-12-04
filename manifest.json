@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "boot": {
     "esp32-dio-40m": {
       "file": "boot/esp32-bootloader-dio-40m-8MB.bin",
@@ -44,62 +44,62 @@
         {
           "name": "Logicwood 510",
           "file": "models/logicwood/config/logicwood-config-logicwood-510.json",
-          "size": 3386,
-          "crc32": "f1b2bb48",
-          "md5": "3573583c8a454717d578f619c263d7eb",
+          "size": 3418,
+          "crc32": "de955a3d",
+          "md5": "8adb07db869b6499bc228bb37a4afeb9",
           "default": true
         },
         {
           "name": "Logicwood 540",
           "file": "models/logicwood/config/logicwood-config-logicwood-540.json",
-          "size": 3387,
-          "crc32": "21c9431f",
-          "md5": "9b105f97621a3e68670d9f6c552844e3"
+          "size": 3419,
+          "crc32": "525a1175",
+          "md5": "11b2277733e597f6e498048b67e7669b"
         },
         {
           "name": "Logicwood 720",
           "file": "models/logicwood/config/logicwood-config-logicwood-720.json",
-          "size": 3383,
-          "crc32": "ab94c83d",
-          "md5": "093b688b83e582234aa8dec485d5f1fe"
+          "size": 3415,
+          "crc32": "ee02db81",
+          "md5": "d5d28b317e890cf209328879239e7aab"
         },
         {
           "name": "Logicwood 920",
           "file": "models/logicwood/config/logicwood-config-logicwood-920.json",
-          "size": 3383,
-          "crc32": "5f2317ba",
-          "md5": "57cd4a4350ea8f13582003d231f288e9"
+          "size": 3414,
+          "crc32": "8c25b814",
+          "md5": "92caeed0e8428eb66fcb11d7bc57e2cf"
         },
         {
           "name": "Logicwood 1120",
           "file": "models/logicwood/config/logicwood-config-logicwood-1120.json",
-          "size": 3385,
-          "crc32": "bc3ddde3",
-          "md5": "c8f8f29ff5389e11f443f035e2d9154a"
+          "size": 3416,
+          "crc32": "fab61be5",
+          "md5": "2b68390cd2c78229268ff6ddf73b844b"
         },
         {
           "name": "Logicwood 1520",
           "file": "models/logicwood/config/logicwood-config-logicwood-1520.json",
-          "size": 3387,
-          "crc32": "903dda91",
-          "md5": "bbfeb69f6866e122121e13a996170dc7"
+          "size": 3418,
+          "crc32": "b23d34d3",
+          "md5": "62dc645cf6384066aee7e1b542b948d3"
         }
       ],
       "display": {
-        "version": "4.3.5",
-        "file": "models/logicwood/display/logicwood-display-4.3.5.bin",
-        "size": 2628592,
-        "crc32": "81d44e8c",
-        "md5": "df7174b3e51f6be85e40bc2e3dab8dd9"
+        "version": "4.3.8",
+        "file": "models/logicwood/display/logicwood-display-4.3.8.bin",
+        "size": 2635504,
+        "crc32": "bfc8e6ba",
+        "md5": "ecfc5a5a083a3055d6919aa93d8ce353"
       },
       "mainboard": {
-        "version": "0.6.5",
-        "file": "models/logicwood/mainboard/logicwood-mainboard-0.6.5.bin",
-        "size": 1230592,
-        "crc32": "7559a9cf",
-        "md5": "19d3713704b4b7004031e641c6e0fec8"
+        "version": "0.6.8",
+        "file": "models/logicwood/mainboard/logicwood-mainboard-0.6.8.bin",
+        "size": 1237552,
+        "crc32": "a54348eb",
+        "md5": "3c601c653d4861d10cdbb272e2810492"
       },
-      "note": "Flash BOTH boards on every fireplace: an older display (4.3.2) with mainboard 0.6.3 or newer works against the new CO2 reduction."
+      "note": "Flash BOTH boards on every fireplace: an older display (4.3.2) with mainboard 0.6.3 or newer works against the new CO2 reduction. The configs are for the NEW fuel sensor (needs this firmware). With the OLD fuel sensor: choose \"Old fuel sensor\" in the Flasher (older Flasher: on the settings page after flashing), or it shows a wrong fuel level and \"Fuel Sensor Fault\"."
     },
     "Denver F2": {
       "slug": "denver-f2",
@@ -111,83 +111,83 @@
         {
           "name": "Denver F2 520",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-520.json",
-          "size": 3146,
-          "crc32": "a0a51d2e",
-          "md5": "6cacedb90a80a294805c5d3f708759f1"
+          "size": 3177,
+          "crc32": "4642b3d3",
+          "md5": "d20cc72c8fe3b3d4a697f8d5793b389f"
         },
         {
           "name": "Denver F2 720",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-720.json",
-          "size": 3146,
-          "crc32": "dfc6f6a1",
-          "md5": "3cdf63a2b2d65094b54ce643ca9e2c48"
+          "size": 3177,
+          "crc32": "64a28898",
+          "md5": "1a9efffab35d772f548c74d5ca3251e7"
         },
         {
           "name": "Denver F2 920",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-920.json",
-          "size": 3146,
-          "crc32": "6fc9af35",
-          "md5": "ca0dd563b7a3f845d014266d2f18dcaa"
+          "size": 3177,
+          "crc32": "c1f56da3",
+          "md5": "e4b1ceb918bd1420e2ff51faab0cd598"
         },
         {
           "name": "Denver F2 1020",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-1020.json",
-          "size": 3149,
-          "crc32": "237fd432",
-          "md5": "5cd327ad3c5c666968c0fa51d9dd731e"
+          "size": 3180,
+          "crc32": "535a62fb",
+          "md5": "a05bf105657d65ab7206e16483bc50f2"
         },
         {
           "name": "Denver F2 1120",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-1120.json",
-          "size": 3147,
-          "crc32": "69b2e066",
-          "md5": "7261acc98ade9335ca423f710f661a5e"
+          "size": 3178,
+          "crc32": "97fda2ba",
+          "md5": "f5eab68bfee0cad697dd435ab2f2fdc6"
         },
         {
           "name": "Denver F2 1320",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-1320.json",
-          "size": 3150,
-          "crc32": "dee82abb",
-          "md5": "d69d6bd25c2fba0816a8f381a2a7515c"
+          "size": 3181,
+          "crc32": "d97673ae",
+          "md5": "83c37118ec8e498569f1ff1f2535e1f4"
         },
         {
           "name": "Denver F2 1520",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-1520.json",
-          "size": 3148,
-          "crc32": "80e73942",
-          "md5": "919389275749aceecf2236eaa7cf35e1"
+          "size": 3179,
+          "crc32": "cb9e4129",
+          "md5": "ca34097d89aa76f89fecf260484f02c9"
         },
         {
           "name": "Denver F2 1920",
           "file": "models/denver-f2/config/denver-f2-config-denver-f2-1920.json",
-          "size": 3149,
-          "crc32": "2de02a38",
-          "md5": "6abadfddbb964d268de4632aee3696c5"
+          "size": 3180,
+          "crc32": "7a8e147c",
+          "md5": "89d3aecb237a75cdf7955e6eb67158f1"
         },
         {
           "name": "Base (firmware default)",
           "file": "models/denver-f2/config/denver-f2-config-base-firmware-default.json",
-          "size": 3056,
-          "crc32": "15aa21de",
-          "md5": "f396bd191a6bca1f65a12fa09ad4bf5f",
+          "size": 3090,
+          "crc32": "00f194bf",
+          "md5": "7961b05210b3a8cb57da0ab58d029831",
           "default": true
         }
       ],
       "display": {
-        "version": "4.1.5",
-        "file": "models/denver-f2/display/denver-f2-display-4.1.5.bin",
-        "size": 2415024,
-        "crc32": "08cccbc1",
-        "md5": "a021a5b4d90e6bc5b46130aad53409b9"
+        "version": "4.1.8",
+        "file": "models/denver-f2/display/denver-f2-display-4.1.8.bin",
+        "size": 2422320,
+        "crc32": "73a4150c",
+        "md5": "8738cb9664213faf12692176ffc4c16d"
       },
       "mainboard": {
-        "version": "0.4.4",
-        "file": "models/denver-f2/mainboard/denver-f2-mainboard-0.4.4.bin",
-        "size": 1218400,
-        "crc32": "8943f238",
-        "md5": "c84024fbe09ce85a77a8dc29f33a808e"
+        "version": "0.4.7",
+        "file": "models/denver-f2/mainboard/denver-f2-mainboard-0.4.7.bin",
+        "size": 1225424,
+        "crc32": "6929221d",
+        "md5": "eb1c9be42b642a9e7ca7ad6a93923c57"
       },
-      "note": "Flash BOTH boards on every fireplace (display first): mainboard 0.4.2 and newer sends a new status message that displays older than 4.1.2 cannot read - updating only the mainboard breaks the display's connection to the burner."
+      "note": "Flash BOTH boards on every fireplace (display first): mainboard 0.4.2 and newer sends a new status message that displays older than 4.1.2 cannot read - updating only the mainboard breaks the display's connection to the burner. The configs are for the NEW fuel sensor (needs this firmware). With the OLD fuel sensor: choose \"Old fuel sensor\" in the Flasher (older Flasher: on the settings page after flashing), or it shows a wrong fuel level and \"Fuel Sensor Fault\"."
     },
     "Rais Visio": {
       "slug": "rais-visio",
