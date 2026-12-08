@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-08",
   "boot": {
     "esp32-dio-40m": {
       "file": "boot/esp32-bootloader-dio-40m-8MB.bin",
@@ -273,5 +273,14 @@
         "md5": "28021c00fbf24ddc54f71994bff95a0e"
       }
     }
+  },
+  "tool": {
+    "build": "2026-12-08",
+    "file": "tool/FireplaceFlasher-2026-12-08.exe",
+    "size": 19053240,
+    "crc32": "f13fbb92",
+    "md5": "e4713b8f668183457f3e639761c8888e",
+    "sha256": "e7b24655e69358b008f050a2e227b1f46f75b89d5f9e6bbce93bb73de6529665",
+    "note": "On-screen keypad for tablets: tap a text field (Bluetooth code, name, temperatures) to type."
   }
 }
