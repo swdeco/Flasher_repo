@@ -275,12 +275,12 @@
     }
   },
   "tool": {
-    "build": "2026-12-08",
-    "file": "tool/FireplaceFlasher-2026-12-08.exe",
-    "size": 19053240,
-    "crc32": "f13fbb92",
-    "md5": "e4713b8f668183457f3e639761c8888e",
-    "sha256": "e7b24655e69358b008f050a2e227b1f46f75b89d5f9e6bbce93bb73de6529665",
-    "note": "On-screen keypad for tablets: tap a text field (Bluetooth code, name, temperatures) to type."
+    "build": "2026-12-08b",
+    "file": "tool/FireplaceFlasher-2026-12-08b.exe",
+    "size": 19055172,
+    "crc32": "007abcaf",
+    "md5": "bb9496ca90fe8a3c7f79e36f59d5d547",
+    "sha256": "241a53278159f4b83cf383e0a8e95d98e10b2ac551601cfba89a948f676cd938",
+    "note": "Settings tab: flame mode and temperature-sensor resistance 4000 / 4200."
   }
 }
