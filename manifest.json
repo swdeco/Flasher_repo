@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "boot": {
     "esp32-dio-40m": {
       "file": "boot/esp32-bootloader-dio-40m-8MB.bin",
@@ -181,11 +181,11 @@
         "md5": "f882c8b5014b47070e1a8dcb4a3c55bb"
       },
       "mainboard": {
-        "version": "0.4.7",
-        "file": "models/denver-f2/mainboard/denver-f2-mainboard-0.4.7.bin",
-        "size": 1225424,
-        "crc32": "6929221d",
-        "md5": "eb1c9be42b642a9e7ca7ad6a93923c57"
+        "version": "0.4.8",
+        "file": "models/denver-f2/mainboard/denver-f2-mainboard-0.4.8.bin",
+        "size": 1225984,
+        "crc32": "59c70d97",
+        "md5": "85b9a162f4e89df3479a8f62c156ae47"
       },
       "note": "Flash BOTH boards on every fireplace (display first): mainboard 0.4.2 and newer sends a new status message that displays older than 4.1.2 cannot read - updating only the mainboard breaks the display's connection to the burner. The configs are for the NEW fuel sensor (needs this firmware). With the OLD fuel sensor: choose \"Old fuel sensor\" in the Flasher (older Flasher: on the settings page after flashing), or it shows a wrong fuel level and \"Fuel Sensor Fault\"."
     },
